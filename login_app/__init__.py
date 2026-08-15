@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hmac
 import secrets
+from pathlib import Path
 
 from flask import Flask, abort, render_template, request, session
 
@@ -16,7 +17,13 @@ from .web import web_blueprint
 def create_app(test_config: dict[str, object] | None = None) -> Flask:
     """Cria e configura uma instância isolada da aplicação."""
 
-    app = Flask(__name__, instance_relative_config=True)
+    public_directory = Path(__file__).resolve().parent.parent / "public" / "assets"
+    app = Flask(
+        __name__,
+        instance_relative_config=True,
+        static_folder=str(public_directory),
+        static_url_path="/assets",
+    )
     configure_app(app)
     if test_config:
         app.config.update(test_config)

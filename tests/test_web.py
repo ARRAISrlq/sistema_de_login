@@ -77,6 +77,36 @@ class WebAuthenticationTests(unittest.TestCase):
         self.assertIn(b"Guardiao", response.data.replace(b"\xc3\xa3", b"a"))
         self.assertEqual("DENY", response.headers["X-Frame-Options"])
         self.assertIn("default-src 'self'", response.headers["Content-Security-Policy"])
+        static_response = self.client.get("/assets/styles.css")
+        self.assertEqual(200, static_response.status_code)
+        static_response.close()
+
+    def test_username_and_email_are_unique_ignoring_case(self) -> None:
+        self.register()
+
+        duplicate_username = self.client.post(
+            "/cadastro",
+            data={
+                "_csrf_token": self.csrf("/cadastro"),
+                "username": "ALICE",
+                "email": "outra@example.com",
+                "password": "SenhaForte1",
+                "password_confirmation": "SenhaForte1",
+            },
+        )
+        self.assertIn("nome de usuário já está em uso".encode(), duplicate_username.data)
+
+        duplicate_email = self.client.post(
+            "/cadastro",
+            data={
+                "_csrf_token": self.csrf("/cadastro"),
+                "username": "outra-pessoa",
+                "email": "ALICE@EXAMPLE.COM",
+                "password": "SenhaForte1",
+                "password_confirmation": "SenhaForte1",
+            },
+        )
+        self.assertIn("e-mail já está cadastrado".encode(), duplicate_email.data)
 
     def test_registration_login_dashboard_and_logout(self) -> None:
         self.register()

@@ -6,3 +6,6 @@ data/*.db
 data/*.db-shm
 data/*.db-wal
 .browser-test.db
+.env
+.env.local
+.vercel/
