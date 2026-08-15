@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block page_class %}auth-page{% endblock %}
+
+{% block content %}
+  <section class="single-card-layout">
+    <div class="recovery-card">
+      <div class="success-symbol" aria-hidden="true">✓</div>
+      <span class="eyebrow centered"><span></span> {{ eyebrow }}</span>
+      <h1>{{ page_title }}</h1>
+      <p>{{ message }}</p>
+
+      <div class="code-panel">
+        <span>Seu código de recuperação</span>
+        <code id="recovery-code" data-recovery-code="{{ recovery_code }}">{{ recovery_code }}</code>
+        <button class="copy-button" type="button" data-copy-target="recovery-code">Copiar código</button>
+      </div>
+
+      <div class="warning-box">
+        <strong>Guarde agora.</strong>
+        <span>Este código só aparece nesta tela e será necessário caso você esqueça sua senha.</span>
+      </div>
+
+      <a class="button button-primary button-full" href="{{ action_url }}">{{ action_label }}</a>
+    </div>
+  </section>
+{% endblock %}

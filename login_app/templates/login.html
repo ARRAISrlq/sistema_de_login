@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block page_class %}auth-page{% endblock %}
+
+{% block content %}
+  <section class="auth-layout">
+    <div class="auth-aside">
+      <span class="eyebrow"><span></span> Área segura</span>
+      <h1>Bom ter você<br>de volta.</h1>
+      <p>Entre para acessar seu perfil e gerenciar as configurações de segurança da sua conta.</p>
+      <div class="aside-note">
+        <span class="note-icon" aria-hidden="true">⌁</span>
+        <div>
+          <strong>Proteção automática</strong>
+          <small>Contas são bloqueadas temporariamente após tentativas repetidas.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="card-heading">
+        <span class="step-label">Acesso</span>
+        <h2>Entre na sua conta</h2>
+        <p>Use seu nome de usuário ou endereço de e-mail.</p>
+      </div>
+
+      <form method="post" class="form-stack">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <div class="field-group">
+          <label for="identifier">Usuário ou e-mail</label>
+          <input id="identifier" name="identifier" type="text" value="{{ identifier }}"
+                 autocomplete="username" maxlength="254" required autofocus
+                 placeholder="voce@exemplo.com">
+        </div>
+        <div class="field-group">
+          <div class="label-row">
+            <label for="password">Senha</label>
+            <a href="{{ url_for('web.recover_password') }}">Esqueci minha senha</a>
+          </div>
+          <div class="password-field">
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" maxlength="128" required
+                   placeholder="Digite sua senha">
+            <button type="button" class="password-toggle" data-password-toggle="password"
+                    aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </div>
+        <button class="button button-primary button-full" type="submit">
+          Entrar com segurança <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="card-switch">Ainda não tem acesso? <a href="{{ url_for('web.register') }}">Crie sua conta</a></p>
+    </div>
+  </section>
+{% endblock %}

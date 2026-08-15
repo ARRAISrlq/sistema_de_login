@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sistema seguro de cadastro, login e recuperação de senha.">
+    <title>{% block title %}Acesso{% endblock %} · Guardião</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="{{ url_for('web.index') }}" aria-label="Guardião — página inicial">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>Guardião</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          {% if g.user %}
+            <a href="{{ url_for('web.dashboard') }}">Minha conta</a>
+            <form action="{{ url_for('web.logout') }}" method="post">
+              <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+              <button class="button button-ghost button-small" type="submit">Sair</button>
+            </form>
+          {% else %}
+            <a href="{{ url_for('web.login') }}">Entrar</a>
+            <a class="button button-primary button-small" href="{{ url_for('web.register') }}">Criar conta</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell {% block page_class %}{% endblock %}">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}" role="status">
+                <span class="flash-dot" aria-hidden="true"></span>
+                <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <p>Autenticação local, simples e protegida.</p>
+      <span>Seus segredos nunca são armazenados em texto puro.</span>
+    </footer>
+  </body>
+</html>

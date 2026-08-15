@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Novo código{% endblock %}
+{% block page_class %}auth-page{% endblock %}
+
+{% block content %}
+  <section class="single-card-layout">
+    <div class="auth-card">
+      <a class="back-link" href="{{ url_for('web.dashboard') }}">← Voltar ao painel</a>
+      <div class="card-heading">
+        <span class="step-label">Recuperação</span>
+        <h1>Renovar código</h1>
+        <p>Ao confirmar, o código anterior será invalidado imediatamente.</p>
+      </div>
+      <form method="post" class="form-stack">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <div class="field-group">
+          <label for="password">Confirme sua senha</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" maxlength="128" required autofocus>
+            <button type="button" class="password-toggle" data-password-toggle="password"
+                    aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </div>
+        <button class="button button-primary button-full" type="submit">Gerar novo código</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
